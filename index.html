@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<!-- © 2026 bazove. Все права защищены. Копирование без разрешения автора запрещено. -->
+<html lang="ru" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пошлая Молли | Официальный фан-портал</title>
+    <meta name="author" content="bazove">
+    <meta name="copyright" content="© 2026 bazove">
+    <meta name="description" content="Фан-портал группы «Пошлая Молли»: альбомы, участники, история и хронология.">
+    <!-- Ставим тему и язык до загрузки CSS, чтобы страница не мигала -->
+    <script>
+        (function () {
+            try {
+                var th = localStorage.getItem('pm-theme');
+                if (th === 'light' || th === 'dark') document.documentElement.setAttribute('data-theme', th);
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap&subset=cyrillic,cyrillic-ext,latin" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Шапка / Навигация -->
+    <header class="header">
+        <div class="logo">ПОШЛАЯ МОЛЛИ</div>
+        <nav class="nav">
+            <a href="#hero" class="nav-link" data-i18n="nav.home">Главная</a>
+            <a href="#albums" class="nav-link" data-i18n="nav.albums">Альбомы</a>
+            <a href="#" class="nav-link" id="openMembersBtn" data-i18n="nav.members">Участники</a>
+            <a href="#about" class="nav-link" data-i18n="nav.about">О группе</a>
+            <a href="#timeline" class="nav-link" data-i18n="nav.timeline">Хронология</a>
+        </nav>
+        <div class="header-controls">
+            <!-- Переключатель языка -->
+            <div class="lang-switch" role="group" aria-label="Язык" id="langSwitch">
+                <button type="button" class="lang-btn" data-lang="ru">RU</button>
+                <button type="button" class="lang-btn" data-lang="en">EN</button>
+                <button type="button" class="lang-btn" data-lang="kk">ҚАЗ</button>
+            </div>
+            <!-- Переключатель темы -->
+            <button type="button" class="theme-toggle" id="themeToggle" aria-label="Сменить тему">
+                <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+                </svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Главная секция -->
+    <section id="hero" class="hero-section">
+        <div class="hero-content">
+            <h1 class="glitch-title" data-text="ПОШЛАЯ МОЛЛИ">ПОШЛАЯ МОЛЛИ</h1>
+            <p class="hero-subtitle" data-i18n="hero.subtitle">Школьный роман, гитарный драйв и школьные дискотеки.</p>
+            <div class="hero-buttons">
+                <a href="#albums" class="btn primary-btn" data-i18n="hero.cta">Слушать альбомы</a>
+                <button type="button" class="btn ghost-btn" id="randomTrackBtn" data-i18n="hero.random">Случайный трек</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция альбомов -->
+    <section id="albums" class="albums-section">
+        <h2 class="section-title" data-i18n="albums.title">ПОПУЛЯРНЫЕ АЛЬБОМЫ</h2>
+        <div class="albums-grid" id="albumsContainer"></div>
+    </section>
+
+    <!-- Модальное окно треков альбома -->
+    <div class="modal" id="albumModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeModal" aria-label="Закрыть">&times;</button>
+            <div class="modal-header">
+                <img id="modalAlbumCover" src="" alt="">
+                <div>
+                    <h3 id="modalAlbumTitle">Название альбома</h3>
+                    <p class="modal-album-desc" data-i18n="modal.hint">Нажми на трек для прослушивания</p>
+                </div>
+            </div>
+            <div class="track-list" id="modalTrackList"></div>
+        </div>
+    </div>
+
+    <!-- Модальное окно плеера (всё строго по центру) -->
+    <div class="modal player-modal" id="playerModal">
+        <div class="player-modal-content">
+            <button class="close-modal" id="closePlayerModal" aria-label="Закрыть">&times;</button>
+
+            <!-- Название песни по центру -->
+            <h3 id="playerTrackTitle" class="centered-player-title">Название трека</h3>
+
+            <!-- Плашка предупреждения по центру -->
+            <div class="warning-banner">
+                <span class="warning-icon">⚠️</span>
+                <div class="warning-text">
+                    <strong data-i18n="player.warnTitle">Осторожно, может быть громко!</strong>
+                    <span data-i18n="player.warnText">Рекомендуем убавить звук на устройстве перед прослушиванием.</span>
+                </div>
+            </div>
+
+            <!-- Анимированный эквалайзер по центру -->
+            <div class="equalizer-bars">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+
+            <div id="playerContainer" class="player-wrapper"></div>
+        </div>
+    </div>
+
+    <!-- Модальное окно участников группы -->
+    <div class="modal" id="membersModal">
+        <div class="modal-content members-modal-content">
+            <button class="close-modal" id="closeMembersModal" aria-label="Закрыть">&times;</button>
+            <h2 class="section-title" style="font-size: 2rem; margin-bottom: 25px;" data-i18n="members.title">УЧАСТНИКИ ГРУППЫ</h2>
+            <div class="members-grid" id="membersContainer"></div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для увеличения фото участника -->
+    <div class="modal image-zoom-modal" id="imageZoomModal">
+        <button class="close-modal" id="closeZoomModal" aria-label="Закрыть">&times;</button>
+        <img id="zoomedImage" src="" alt="">
+    </div>
+
+    <!-- Секция О группе -->
+    <section id="about" class="about-section">
+        <div class="about-container">
+            <h2 data-i18n="about.title">О ГРУППЕ</h2>
+            <p data-i18n="about.p1">«Пошлая Молли» — украинская русскоязычная рок-группа, созданная Кириллом Бледным в 2016 году.</p>
+            <p data-i18n="about.p2"></p>
+            <p data-i18n="about.p3"></p>
+            <a href="https://music.yandex.kz/artist/4952161" target="_blank" rel="noopener" class="btn primary-btn about-btn" data-i18n="about.btn">Слушать на Яндекс Музыке</a>
+        </div>
+
+        <div class="about-block">
+            <h3 class="block-title" data-i18n="facts.title">КОРОТКО О ГРУППЕ</h3>
+            <div class="facts-grid" id="factsGrid"></div>
+        </div>
+
+        <div class="about-block">
+            <h3 class="block-title" data-i18n="collabs.title">СОВМЕСТНЫЕ РАБОТЫ</h3>
+            <div class="collabs-list" id="collabsList"></div>
+        </div>
+    </section>
+
+    <!-- Хронология -->
+    <section id="timeline" class="timeline-section">
+        <h2 class="section-title" data-i18n="timeline.title">ХРОНОЛОГИЯ</h2>
+        <ol class="timeline" id="timelineList"></ol>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <p data-i18n="footer.text">&copy; 2026 bazove. Фан-сайт «Пошлая Молли». Все права защищены.</p>
+        <p class="footer-rights" data-i18n="footer.rights"></p>
+        <p class="footer-brand">made by <span>bazove</span></p>
+    </footer>
+
+    <!-- Кнопка «наверх» -->
+    <button type="button" class="to-top" id="toTopBtn" aria-label="Наверх">&uarr;</button>
+
+    <script src="script.js"></script>
+</body>
+</html>
